@@ -6,7 +6,7 @@ A 2D array represents the theater seats (5x5 for example).
 Each seat is either empty (E) or booked (B) .
 When a user books a seat, they provide:
 Name
-Phone number
+Phone seatsber
 Check if the seat is available before booking.
 Store booking details in a map (seat_position -> user data).
 Allow multiple users to book seats until they choose to exit.
@@ -37,7 +37,7 @@ Enter column (1-5):
 input=>4
 Enter your name: 
 input=>Ahmed
-Enter your phone number: 
+Enter your phone seatsber: 
 input=>010456755555
 Seat booked successfully!
 
@@ -74,7 +74,7 @@ input=>4
 import 'dart:io';
 
 void main() {
-  List num = [
+  List seats = [
     ['E', 'E', 'E', 'E', 'E'],
     ['E', 'E', 'E', 'E', 'E'],
     ['E', 'E', 'E', 'E', 'E'],
@@ -106,8 +106,8 @@ void main() {
       String name = stdin.readLineSync()!;
       print('Enter your phone number: ');
       String phone = stdin.readLineSync()!;
-      if (num[row - 1][col - 1] == 'E') {
-        num[row - 1][col - 1] = 'B';
+      if (seats[row - 1][col - 1] == 'E') {
+        seats[row - 1][col - 1] = 'B';
         bookingDetails['$row,$col'] = {
           'seat': '$row,$col',
           'name': name,
@@ -118,11 +118,11 @@ void main() {
         print('Seat is already booked. Please choose another seat.');
       }
     } else if (input == 2) {
-      for (int i = 0; i < num.length; i++) {
+      for (int i = 0; i < seats.length; i++) {
         int count = 0;
         String s = '';
-        for (int j = 0; j < num[i].length; j++) {
-          s += num[i][j] + ' ';
+        for (int j = 0; j < seats[i].length; j++) {
+          s += seats[i][j] + ' ';
           if (count > 0) {
             print('\n');
           }
