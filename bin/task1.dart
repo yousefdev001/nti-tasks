@@ -86,11 +86,12 @@ void main() {
 
   bool p = true;
   while (p) {
+    print("Welcome To Our Theater\n");
     print('press 1 to book new seat');
     print('press 2 to show the theater seats');
     print('press 3 to show users data');
     print('press 4 to exit');
-    
+
     int input = int.parse(stdin.readLineSync()!);
     if (input == 1) {
       print("Enter row (1-5) or 'exit' to quit: ");
